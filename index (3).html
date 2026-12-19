@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مذاكرة يوسف ولجين</title>
+<meta name="description" content="جدول الحصص، مواعيد الامتحانات، مهام يومية، وعداد مذاكرة ليوسف ولجين.">
+<meta name="theme-color" content="#1e3358">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+ --bg:#f7f2e8; --card:#fffdf8; --ink:#12233d; --muted:#7a7466; --line:#e7dfd1;
+ --brand:#1e3358; --brand-soft:#f1eade; --gold:#b98a2f; --good:#1e6b46; --danger:#a8342a;
+ --teal:#1f6b6b; --r:14px;
+}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.45;
+ font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:8px 12px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:8px 2px 8px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.logo svg{width:22px;height:22px;display:block}
+h1{margin:0;font-size:19px;font-weight:900;letter-spacing:-.3px}
+.ttl .en{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.back{margin-inline-start:auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+ border-radius:10px;min-height:38px;padding:0 12px;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.students{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;
+ cursor:pointer;text-decoration:none;color:inherit;display:block}
+.stu:active{background:var(--brand-soft)}
+.stu .av{width:56px;height:56px;border-radius:18px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;
+ font-size:24px;font-weight:900;color:#fffdf8}
+.stu b{display:block;font-size:17px;font-weight:900}
+.stu span{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-top:2px}
+.stu .mini{display:flex;justify-content:center;gap:8px;margin-top:10px;font-size:10.5px;font-weight:900;color:var(--muted)}
+.stu .mini b{display:inline;font-size:11.5px;color:var(--ink)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:8px 0 2px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);
+ font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.tabs button.on{background:var(--brand);color:#fffdf8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:12px}
+.sect{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 6px}
+.sect b{font-size:14px;font-weight:900}
+.sect span{font-size:11px;font-weight:800;color:var(--muted)}
+.lesson{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;
+ background:var(--card);margin-top:6px}
+.lesson .tm{font-size:11.5px;font-weight:900;color:var(--gold);min-width:52px;direction:ltr;text-align:center}
+.lesson .sb{flex:1 1 auto;font-size:14px;font-weight:900;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{border:0;background:transparent;color:var(--muted);font:inherit;font-size:16px;font-weight:900;cursor:pointer;padding:2px 4px}
+.x:active{color:var(--danger)}
+.task{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;
+ background:var(--card);margin-top:6px}
+.task input{width:22px;height:22px;accent-color:#1e3358;flex:0 0 auto}
+.task .tx{flex:1 1 auto;font-size:13.5px;font-weight:800;min-width:0;word-break:break-word}
+.task.done .tx{color:var(--muted);text-decoration:line-through}
+.task .late{font-size:10px;font-weight:900;color:var(--danger);white-space:nowrap}
+.addrow{display:flex;gap:6px;margin-top:8px}
+.addrow input{flex:1 1 auto;min-width:0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+ border-radius:11px;padding:10px 11px;font:inherit;font-size:14px;font-weight:800;min-height:44px}
+.addrow input:focus{outline:none;border-color:var(--brand);background:var(--card)}
+.addrow button{flex:0 0 auto;min-width:52px;min-height:44px;border:0;border-radius:11px;background:var(--brand);
+ color:#fffdf8;font:inherit;font-size:18px;font-weight:900;cursor:pointer}
+.timer{text-align:center;padding:6px 0 2px}
+.timer .big{font-size:46px;font-weight:900;letter-spacing:-1.5px;direction:ltr;font-variant-numeric:tabular-nums}
+.timer .big small{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:0;margin-inline-start:6px}
+.timer .sub{font-size:11.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.timer .btns{display:flex;gap:8px;margin-top:10px}
+.timer .btns button{flex:1;min-height:48px;border-radius:12px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;
+ border:1.5px solid transparent}
+.timer .go{background:var(--brand);color:#fffdf8}
+.timer .stop{background:transparent;border-color:var(--line);color:var(--ink)}
+.timer .stop:active{background:var(--brand-soft)}
+.tbar{height:7px;border-radius:4px;background:var(--brand-soft);margin:10px 0 0;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:4px;background:var(--good)}
+.day{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 11px}
+.day .dh{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:900}
+.day .dh span{font-size:10.5px;font-weight:800;color:var(--muted)}
+.day .dh button{border:1.5px solid var(--line);background:var(--bg);color:var(--brand);border-radius:9px;
+ font:inherit;font-size:11px;font-weight:900;padding:5px 9px;cursor:pointer}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 1px rgba(185,138,47,.25)}
+.day.today .dh{color:var(--gold)}
+.empty{text-align:center;color:var(--muted);font-size:12px;font-weight:800;padding:10px 4px}
+.exam{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;
+ background:var(--card);margin-top:6px}
+.exam .sub{flex:1 1 auto;font-size:14px;font-weight:900;min-width:0}
+.exam .dt{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.exam .cd{font-size:11px;font-weight:900;white-space:nowrap;min-width:62px;text-align:left}
+.exam.soon{border-color:#e3c3bf}
+.cd.red{color:var(--danger)} .cd.gold{color:var(--gold)} .cd.none{color:var(--muted)}
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(18,35,61,.38)}
+.sheet .pn{position:absolute;inset-inline:0;bottom:0;max-height:90vh;overflow-y:auto;background:var(--card);
+ border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
+.sheet .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sheet .ph b{font-size:16px;font-weight:900}
+.sheet .ph button{border:0;background:var(--brand-soft);color:var(--ink);border-radius:9px;width:34px;height:34px;
+ font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.field{margin-top:10px}
+.field label{display:block;font-size:11.5px;font-weight:900;color:var(--muted);margin-bottom:4px}
+.field input,.field select{text-align:right;width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+ border-radius:11px;padding:10px 11px;font:inherit;font-size:15px;font-weight:800;min-height:46px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);background:var(--card)}
+.sheet .acts{display:flex;gap:8px;margin-top:14px}
+.sheet .acts button{flex:1;min-height:48px;border-radius:12px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;border:1.5px solid transparent}
+.sheet .acts .primary{background:var(--brand);color:#fffdf8}
+.sheet .acts .ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.note{font-size:11px;font-weight:800;color:var(--muted);margin:12px 2px 0;line-height:1.5;text-align:center}
+.toast{position:fixed;inset-inline:0;bottom:20px;margin:0 auto;width:max-content;max-width:90%;background:var(--brand);
+ color:#fffdf8;font-size:12.5px;font-weight:900;padding:9px 16px;border-radius:999px;opacity:0;
+ transform:translateY(8px);transition:.2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" stroke="#b98a2f" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8h7M8 11.5h5" stroke="#fffdf8" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <div class="ttl"><h1 id="ttl">مذاكرة يوسف ولجين</h1><span class="en">Study Plan</span></div>
+    <button class="back" id="backBtn" hidden>رجوع</button>
+  </header>
+  <div id="app"></div>
+  <p class="note" id="note">كل واحد له صفحته وجدوله، والبيانات على الموبايل.</p>
+</div>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var KEY="study_v1";
+var WD=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var SUBJ=["عربي","إنجليزي","رياضيات","علوم","دراسات","دين","كمبيوتر"];
+var ST={
+  youssef:{name:"يوسف",grade:"تانية إعدادي",color:"#1e3358",letter:"ي"},
+  lujain:{name:"لجين",grade:"تالتة إعدادي، مسار عربي",color:"#b98a2f",letter:"ل"}
+};
+var TARGET=60; /* دقيقة مذاكرة في اليوم */
+var db=load(), cur=null, tab="today", tick=null;
+
+function blank(){
+  var o={};
+  Object.keys(ST).forEach(function(k){
+    o[k]={subjects:SUBJ.slice(),timetable:{},exams:[],tasks:[],study:{},timer:null};
+  });
+  return {v:1,s:o};
+}
+function load(){
+  try{var r=JSON.parse(localStorage.getItem(KEY)||"{}");
+    if(r&&r.s)return r;}catch(e){}
+  return blank();
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast("مش قادر أحفظ");}}
+function S(){return db.s[cur];}
+function uid(){return "i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pad(n){return ("0"+n).slice(-2);}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function today(){return iso(new Date());}
+function parseD(s){var p=String(s).split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function addD(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return iso(d);}
+function diffDays(a,b){return Math.round((parseD(b)-parseD(a))/86400000);}
+function nice(s){var d=parseD(s);return d.getDate()+" "+MO[d.getMonth()];}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");
+  clearTimeout(toast._h);toast._h=setTimeout(function(){t.classList.remove("on");},1900);}
+function app(){return document.getElementById("app");}
+function val(id){var e=document.getElementById(id);return e?e.value:"";}
+
+function route(){
+  var h=location.hash.replace(/^#\/?/,"");
+  cur=ST[h]?h:null;
+  tab="today";
+  document.getElementById("backBtn").hidden=!cur;
+  render();
+}
+function render(){
+  if(!cur){renderHome();return;}
+  var st=ST[cur], d=S();
+  var h='<div class="card" style="display:flex;align-items:center;gap:12px">'
+   +'<div class="av" style="width:48px;height:48px;border-radius:15px;background:'+st.color+';color:#fffdf8;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900">'+st.letter+'</div>'
+   +'<div style="min-width:0"><b style="font-size:17px;font-weight:900">'+esc(st.name)+'</b>'
+   +'<div style="font-size:11.5px;font-weight:800;color:var(--muted)">'+esc(st.grade)+'</div></div>'
+   +'<div style="margin-inline-start:auto;text-align:left"><div style="font-size:16px;font-weight:900;direction:ltr">'+todayMin(d)+'</div>'
+   +'<div style="font-size:10px;font-weight:800;color:var(--muted)">دقيقة النهاردة</div></div></div>'
+   +'<div class="tabs" id="tabs">'
+   +'<button data-t="today" class="'+(tab==="today"?"on":"")+'">النهاردة</button>'
+   +'<button data-t="week" class="'+(tab==="week"?"on":"")+'">الجدول</button>'
+   +'<button data-t="exams" class="'+(tab==="exams"?"on":"")+'">الامتحانات</button></div>'
+   +'<div id="tabBody"></div>';
+  app().innerHTML=h;
+  if(tab==="today")renderToday();
+  else if(tab==="week")renderWeek();
+  else renderExams();
+}
+
+function renderHome(){
+  var h='<p style="font-size:12.5px;font-weight:800;color:var(--muted);margin:6px 2px 0">اختار مين: جدول الحصص، مهام اليوم، عداد المذاكرة، ومواعيد الامتحانات.</p><div class="students">';
+  Object.keys(ST).forEach(function(k){
+    var st=ST[k], d=db.s[k];
+    var ex=d.exams.filter(function(e){return diffDays(today(),e.d)>=0;}).length;
+    h+='<a class="stu" href="#/'+k+'">'
+     +'<div class="av" style="background:'+st.color+'">'+st.letter+'</div>'
+     +'<b>'+esc(st.name)+'</b><span>'+esc(st.grade)+'</span>'
+     +'<div class="mini"><div>اليوم <b>'+todayMin(d)+'</b> د</div><div>امتحانات <b>'+ex+'</b></div></div>'
+     +'</a>';
+  });
+  h+='</div>';
+  app().innerHTML=h;
+}
+function todayMin(d){
+  var t=today();
+  var sec=(d.study&&d.study[t])?d.study[t]:0;
+  if(d.timer&&d.timer.start)sec+=Math.round((Date.now()-d.timer.start)/1000);
+  return Math.floor(sec/60);
+}
+function weekMin(d){
+  var sum=0;
+  for(var i=0;i<7;i++){var k=addD(today(),-i);sum+=(d.study&&d.study[k])?d.study[k]:0;}
+  if(d.timer&&d.timer.start)sum+=Math.round((Date.now()-d.timer.start)/1000);
+  return Math.floor(sum/60);
+}
+
+function byTime(a,b){return String(a.t||"").localeCompare(String(b.t||""));}
+function taskRow(x){
+  var late=(x.d<today()&&!x.done);
+  return '<label class="task'+(x.done?" done":"")+'" data-id="'+x.id+'">'
+   +'<input type="checkbox" '+(x.done?"checked":"")+'>'
+   +'<span class="tx">'+esc(x.text)+'</span>'
+   +(late?'<span class="late">متأخر</span>':'')
+   +'<button class="x" data-del="'+x.id+'" aria-label="حذف">✕</button></label>';
+}
+
+function renderToday(){
+  var d=S(), t=today(), wd=new Date().getDay();
+  var lessons=(d.timetable[wd]||[]).slice().sort(byTime);
+  var tasks=d.tasks.filter(function(x){return x.d===t;});
+  var late=d.tasks.filter(function(x){return x.d<t&&!x.done;});
+  var h='<div class="sect"><b>حصص النهاردة</b><span>'+WD[wd]+' '+nice(t)+'</span></div>';
+  h+=lessons.length?lessons.map(function(l){
+      return '<div class="lesson"><span class="tm">'+esc(l.t||"")+'</span><span class="sb">'+esc(l.s)+'</span></div>';
+    }).join(""):'<div class="card"><div class="empty">مفيش حصص متسجلة النهاردة. ضيفها من «الجدول».</div></div>';
+  var doneN=tasks.filter(function(x){return x.done;}).length;
+  h+='<div class="sect"><b>مهام النهاردة</b><span><bdi>'+doneN+' / '+tasks.length+'</bdi> خلصوا</span></div>';
+  h+='<div class="card">'+(tasks.length?tasks.map(taskRow).join(""):'<div class="empty">مفيش مهام لسه.</div>')
+   +'<div class="addrow"><input id="newTask" placeholder="مهمة جديدة" enterkeyhint="done"><button id="addTask">+</button></div></div>';
+  if(late.length){
+    h+='<div class="sect"><b>متأخر من أيام فاتت</b><span>'+late.length+'</span></div>'
+     +'<div class="card">'+late.map(taskRow).join("")+'</div>';
+  }
+  h+=timerCard(d);
+  app().querySelector("#tabBody").innerHTML=h;
+  startTick();
+}
+
+function timerCard(d){
+  var running=!!(d.timer&&d.timer.start);
+  var secs=running?Math.round((Date.now()-d.timer.start)/1000):0;
+  var mins=todayMin(d), wk=weekMin(d);
+  var pct=Math.min(100,Math.round(mins/TARGET*100));
+  return '<div class="sect"><b>عداد المذاكرة</b><span>الهدف '+TARGET+' دقيقة في اليوم</span></div>'
+   +'<div class="card"><div class="timer">'
+   +'<div class="big"><span id="clock">'+pad(Math.floor(secs/60))+':'+pad(secs%60)+'</span><small>الجلسة</small></div>'
+   +'<div class="sub">النهاردة: <b id="tmin">'+mins+'</b> دقيقة · الأسبوع: <b id="wmin">'+wk+'</b> دقيقة</div>'
+   +'<div class="tbar"><i id="tbar" style="width:'+pct+'%"></i></div>'
+   +'<div class="btns">'+(running
+      ?'<button class="stop" id="stopT">وقّف واحفظ</button>'
+      :'<button class="go" id="startT">ابدأ المذاكرة</button>')+'</div>'
+   +'</div></div>';
+}
+
+function startTick(){
+  if(tick){clearInterval(tick);tick=null;}
+  var d=S();
+  if(!(d.timer&&d.timer.start))return;
+  tick=setInterval(function(){
+    var c=document.getElementById("clock");
+    if(!c){clearInterval(tick);tick=null;return;}
+    var secs=Math.round((Date.now()-d.timer.start)/1000);
+    c.textContent=pad(Math.floor(secs/60))+":"+pad(secs%60);
+    var tm=document.getElementById("tmin"), wm=document.getElementById("wmin"), bar=document.getElementById("tbar");
+    var mins=todayMin(d);
+    if(tm)tm.textContent=mins;
+    if(wm)wm.textContent=weekMin(d);
+    if(bar)bar.style.width=Math.min(100,Math.round(mins/TARGET*100))+"%";
+  },1000);
+}
+
+function startTimer(){var d=S();d.timer={start:Date.now()};persist();render();}
+function stopTimer(){
+  var d=S();
+  if(d.timer&&d.timer.start){
+    var sec=Math.round((Date.now()-d.timer.start)/1000);
+    var t=today();
+    d.study=d.study||{};
+    d.study[t]=(d.study[t]||0)+sec;
+    d.timer=null;
+    persist();
+    toast("اتحفظت "+Math.max(1,Math.round(sec/60))+" دقيقة");
+  }
+  render();
+}
+
+function addTask(){
+  var el=document.getElementById("newTask");
+  var txt=el?el.value.trim():"";
+  if(!txt)return;
+  var d=S();
+  d.tasks.push({id:uid(),d:today(),text:txt,done:false});
+  persist();render();
+  var n=document.getElementById("newTask"); if(n)n.focus();
+}
+
+function renderWeek(){
+  var d=S(), tw=new Date().getDay(), h="";
+  h+='<p style="font-size:11.5px;font-weight:800;color:var(--muted);margin:8px 2px 0">جدول الأسبوع كله. اضغط «+ حصة» في اليوم اللي عايز تضيف فيه.</p>';
+  for(var i=0;i<7;i++){
+    var list=(d.timetable[i]||[]).slice().sort(byTime);
+    h+='<div class="day'+(i===tw?" today":"")+'">'
+      +'<div class="dh"><span style="font-size:13px;font-weight:900">'+WD[i]+'</span>'
+      +'<button data-addlesson="'+i+'">+ حصة</button></div>'
+      +(list.length?list.map(function(l){
+          return '<div class="lesson"><span class="tm">'+esc(l.t||"")+'</span><span class="sb">'+esc(l.s)+'</span>'
+            +'<button class="x" data-dellesson="'+l.id+'">✕</button></div>';}).join("")
+        :'<div class="empty">مفيش حصص</div>')
+      +'</div>';
+  }
+  app().querySelector("#tabBody").innerHTML=h;
+}
+
+function renderExams(){
+  var d=S();
+  var list=d.exams.slice().sort(function(a,b){return a.d<b.d?-1:1;});
+  var h='<div class="sect"><b>مواعيد الامتحانات</b><span>'+list.length+' مادة</span></div>';
+  h+='<button id="addExam" style="width:100%;min-height:46px;border-radius:12px;border:1.5px dashed var(--line);background:var(--card);color:var(--brand);font:inherit;font-size:13.5px;font-weight:900;cursor:pointer">+ إضافة امتحان</button>';
+  h+= list.length?'<div class="card">'+list.map(examRow).join("")+'</div>'
+    :'<div class="card"><div class="empty">مفيش امتحانات متسجلة. أول ما تعرف المواعيد ضيفها هنا.</div></div>';
+  app().querySelector("#tabBody").innerHTML=h;
+}
+function examRow(e){
+  var dd=diffDays(today(),e.d);
+  var cls=dd<0?"none":(dd<=3?"red":(dd<=7?"gold":"none"));
+  var label=dd<0?"خلص":(dd===0?"النهاردة":(dd===1?"بكرة":(dd===2?"باقي يومين":"باقي "+dd+" أيام")));
+  return '<div class="exam'+((dd>=0&&dd<=3)?" soon":"")+'">'
+   +'<span class="sub">'+esc(e.s)+'</span><span class="dt">'+nice(e.d)+'</span>'
+   +'<span class="cd '+cls+'">'+label+'</span>'
+   +'<button class="x" data-delexam="'+e.id+'">✕</button></div>';
+}
+
+function openSheet(html){
+  document.getElementById("sheetRoot").innerHTML=
+    '<div class="sheet on" id="sheet"><div class="bd" data-close="1"></div><div class="pn">'+html+'</div></div>';
+}
+function closeSheet(){document.getElementById("sheetRoot").innerHTML="";}
+
+function subjOptions(){
+  return S().subjects.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join("");
+}
+
+function addLessonSheet(wd){
+  openSheet('<div class="ph"><b>حصة جديدة: '+WD[wd]+'</b><button data-close="1">✕</button></div>'
+   +'<div class="field"><label>المادة</label><select id="lSubj">'+subjOptions()+'</select></div>'
+   +'<div class="field"><label>الميعاد (اختياري)</label><input id="lTime" type="time" value="08:00"></div>'
+   +'<div class="acts"><button class="primary" data-save="lesson" data-wd="'+wd+'">حفظ</button>'
+   +'<button class="ghost" data-close="1">إلغاء</button></div>');
+}
+
+function addExamSheet(){
+  openSheet('<div class="ph"><b>امتحان جديد</b><button data-close="1">✕</button></div>'
+   +'<div class="field"><label>المادة</label><select id="eSubj">'+subjOptions()+'</select></div>'
+   +'<div class="field"><label>التاريخ</label><input id="eDate" type="date" value="'+today()+'"></div>'
+   +'<div class="acts"><button class="primary" data-save="exam">حفظ</button>'
+   +'<button class="ghost" data-close="1">إلغاء</button></div>');
+}
+
+function saveLesson(wd){
+  var d=S(), s=val("lSubj"), t=val("lTime");
+  if(!s)return;
+  d.timetable[wd]=d.timetable[wd]||[];
+  d.timetable[wd].push({id:uid(),t:t||"",s:s});
+  persist();closeSheet();render();toast("اتضافت حصة "+s);
+}
+function saveExam(){
+  var d=S(), s=val("eSubj"), dt=val("eDate");
+  if(!s||!dt)return;
+  d.exams.push({id:uid(),s:s,d:dt});
+  persist();closeSheet();render();toast("اتضاف امتحان "+s);
+}
+
+document.getElementById("backBtn").addEventListener("click",function(){location.hash="";});
+window.addEventListener("hashchange",route);
+
+app().addEventListener("click",function(e){
+  var t=e.target;
+  if(t.closest("#tabs button")){
+    tab=t.closest("button").getAttribute("data-t");
+    document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===tab);});
+    if(tab==="today")renderToday(); else if(tab==="week")renderWeek(); else renderExams();
+    return;
+  }
+  if(t.id==="startT"){startTimer();return;}
+  if(t.id==="stopT"){stopTimer();return;}
+  if(t.id==="addTask"){addTask();return;}
+  if(t.id==="addExam"){addExamSheet();return;}
+  var del=t.closest("[data-del]");
+  if(del){var id=del.getAttribute("data-del");var d=S();
+    d.tasks=d.tasks.filter(function(x){return x.id!==id;});persist();render();return;}
+  var al=t.closest("[data-addlesson]");
+  if(al){addLessonSheet(+al.getAttribute("data-addlesson"));return;}
+  var dl=t.closest("[data-dellesson]");
+  if(dl){var lid=dl.getAttribute("data-dellesson"),dd=S();
+    Object.keys(dd.timetable).forEach(function(k){
+      dd.timetable[k]=dd.timetable[k].filter(function(l){return l.id!==lid;});});
+    persist();render();return;}
+  var de=t.closest("[data-delexam]");
+  if(de){var eid=de.getAttribute("data-delexam"),ds=S();
+    ds.exams=ds.exams.filter(function(x){return x.id!==eid;});persist();render();return;}
+});
+
+app().addEventListener("change",function(e){
+  if(e.target.type==="checkbox"){
+    var row=e.target.closest(".task");
+    if(!row)return;
+    var id=row.getAttribute("data-id"), d=S();
+    d.tasks.forEach(function(x){if(x.id===id)x.done=e.target.checked;});
+    persist();
+    var host=row.parentNode;
+    row.classList.toggle("done",e.target.checked);
+    return;
+  }
+});
+
+app().addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target.id==="newTask"){e.preventDefault();addTask();}
+});
+
+document.getElementById("sheetRoot").addEventListener("click",function(e){
+  if(e.target.closest("[data-close]")){closeSheet();return;}
+  var sv=e.target.closest("[data-save]");
+  if(!sv)return;
+  if(sv.getAttribute("data-save")==="lesson")saveLesson(+sv.getAttribute("data-wd"));
+  else saveExam();
+});
+
+route();
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});
+}
+})();
+</script>
+</body>
+</html>
